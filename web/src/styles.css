@@ -1,0 +1,604 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  --font-quran: 'Noto Naskh Arabic', 'IBM Plex Sans Arabic', serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  /* Gabriel tokens, light */
+  --gb-bg: #f9faf8;
+  --gb-surface: #ffffff;
+  --gb-fg: #1e293b;
+  --gb-muted: #64748b;
+  --gb-border: #daddde;
+  --gb-emerald: #04473a;
+  --gb-teal: #14b8a6;
+  --gb-teal-hover: #0d9488;
+  --gb-gold: #d97706;
+  --gb-amber: #fbbf24;
+  --gb-tint: #ecfdf5;
+  --gb-forest: #062c24;
+  --gb-midnight: #0b1114;
+  --gb-dark-surface: #131d22;
+  --gb-mist: #f1f5f9;
+  --gb-cool: #94a3b8;
+  --gb-border-dark: #24343c;
+
+  --gb-accent: var(--gb-emerald);
+  --gb-accent-fg: #f9faf8;
+  /* Light mode darkens the emerald on hover; teal would drop off-white text under 4.5:1. */
+  --gb-accent-hover: color-mix(in oklab, var(--gb-emerald) 84%, #000);
+  --gb-ring: var(--gb-emerald);
+  --gb-cite: var(--gb-gold);
+  --gb-surface-soft: var(--gb-tint);
+  --gb-shadow: color-mix(in oklab, var(--gb-fg) 8%, transparent);
+  /* Muted text that sits on an aura wash needs a little more weight to stay AA. */
+  --gb-muted-aura: color-mix(in oklab, var(--gb-muted) 70%, var(--gb-fg));
+  /* Aura mesh + tech grid: light mode keeps the page airy but visibly tinted. */
+  --aura-teal: color-mix(in oklab, var(--gb-teal) 34%, transparent);
+  --aura-emerald: color-mix(in oklab, var(--gb-emerald) 20%, transparent);
+  --aura-amber: color-mix(in oklab, var(--gb-amber) 16%, transparent);
+  --aura-gold: color-mix(in oklab, var(--gb-gold) 12%, transparent);
+  --aura-side-teal: color-mix(in oklab, var(--gb-teal) 34%, transparent);
+  --aura-side-emerald: color-mix(in oklab, var(--gb-emerald) 20%, transparent);
+  --aura-side-amber: color-mix(in oklab, var(--gb-amber) 12%, transparent);
+  --grid-line: color-mix(in oklab, var(--gb-fg) 7%, transparent);
+  --grid-line-major: color-mix(in oklab, var(--gb-fg) 11%, transparent);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --gb-bg: #0b1114;
+  --gb-surface: #131d22;
+  --gb-fg: #f1f5f9;
+  --gb-muted: #94a3b8;
+  --gb-border: #24343c;
+  --gb-accent: var(--gb-teal);
+  --gb-accent-fg: #0b1114;
+  --gb-accent-hover: var(--gb-teal-hover);
+  --gb-ring: var(--gb-teal);
+  --gb-cite: var(--gb-amber);
+  --gb-surface-soft: #062c24;
+  --gb-shadow: color-mix(in oklab, var(--gb-midnight) 55%, transparent);
+  --gb-muted-aura: color-mix(in oklab, var(--gb-muted) 68%, var(--gb-fg));
+  --aura-teal: color-mix(in oklab, var(--gb-teal) 30%, transparent);
+  --aura-emerald: color-mix(in oklab, var(--gb-emerald) 78%, transparent);
+  --aura-amber: color-mix(in oklab, var(--gb-amber) 14%, transparent);
+  --aura-gold: color-mix(in oklab, var(--gb-gold) 24%, transparent);
+  --aura-side-teal: color-mix(in oklab, var(--gb-teal) 34%, transparent);
+  --aura-side-emerald: color-mix(in oklab, var(--gb-emerald) 86%, transparent);
+  --aura-side-amber: color-mix(in oklab, var(--gb-amber) 12%, transparent);
+  --grid-line: color-mix(in oklab, var(--gb-fg) 6%, transparent);
+  --grid-line-major: color-mix(in oklab, var(--gb-fg) 9%, transparent);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--gb-bg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--gb-bg);
+    color: var(--gb-fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[lang='ar'] body {
+    font-family: var(--font-arabic);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--gb-teal);
+    color: var(--gb-midnight);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gb-ring);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Fixed ambient backdrop: an aura mesh of teal, emerald and amber washes under a faded tech grid.
+   The washes carry the colour; panels and copy sit on top unchanged. */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(64% 58% at 88% -10%, var(--aura-teal), transparent 68%),
+    radial-gradient(52% 50% at -12% 6%, var(--aura-amber), transparent 70%),
+    radial-gradient(60% 56% at 8% 108%, var(--aura-emerald), transparent 70%),
+    radial-gradient(44% 44% at 108% 72%, var(--aura-gold), transparent 72%),
+    var(--gb-bg);
+}
+
+/* Tech grid: 32px cells with a 160px major rule, fading out toward the bottom and edges. */
+.app-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 160px 160px, 160px 160px;
+  -webkit-mask-image: radial-gradient(120% 105% at 55% 0%, black 24%, rgb(0 0 0 / 0.45) 62%, transparent 96%);
+  mask-image: radial-gradient(120% 105% at 55% 0%, black 24%, rgb(0 0 0 / 0.45) 62%, transparent 96%);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  /* Glass control canvases bleed a few px past their box; clip the page so they never add horizontal scroll. */
+  overflow-x: clip;
+}
+
+.logo-dark-rim {
+  filter: drop-shadow(0 0 0.6px color-mix(in oklab, var(--gb-fg) 55%, transparent));
+}
+
+.panel {
+  background: color-mix(in oklab, var(--gb-surface) 94%, transparent);
+  border: 1px solid var(--gb-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px var(--gb-shadow);
+}
+
+.panel-soft {
+  background: var(--gb-surface-soft);
+  border: 1px solid var(--gb-border);
+  border-radius: 8px;
+}
+
+.panel-plain {
+  background: var(--gb-surface);
+  border: 1px solid var(--gb-border);
+  border-radius: 12px;
+}
+
+.line {
+  border-color: var(--gb-border);
+}
+
+.text-muted {
+  color: var(--gb-muted);
+}
+
+.text-accent {
+  color: var(--gb-accent);
+}
+
+.bg-cta {
+  background: var(--gb-accent);
+  color: var(--gb-accent-fg);
+}
+
+.btn-primary-tint {
+  background: var(--gb-accent) !important;
+  color: var(--gb-accent-fg) !important;
+}
+
+.btn-primary-tint:hover {
+  background: var(--gb-accent-hover) !important;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gb-muted);
+}
+
+.display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.h1 {
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.h2 {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.35;
+}
+
+.arabic {
+  font-family: var(--font-quran);
+  font-size: 1.5rem;
+  line-height: 2.05;
+  direction: rtl;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.arabic-sm {
+  font-family: var(--font-quran);
+  font-size: 1.2rem;
+  line-height: 1.95;
+  direction: rtl;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.citation-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  margin-inline: 2px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--gb-cite) 55%, var(--gb-border));
+  background: color-mix(in oklab, var(--gb-cite) 14%, var(--gb-surface));
+  color: var(--gb-fg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: 1px;
+  cursor: pointer;
+  transition: background 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.citation-chip:hover {
+  background: color-mix(in oklab, var(--gb-cite) 26%, var(--gb-surface));
+  transform: translateY(-1px);
+}
+
+.message-prose {
+  max-width: 68ch;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--gb-fg);
+}
+
+.message-prose p + p {
+  margin-top: 12px;
+}
+
+.message-prose strong {
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--gb-teal);
+  flex: none;
+}
+
+.status-dot[data-status='deferred'] {
+  background: var(--gb-gold);
+}
+
+.status-dot[data-status='failed'] {
+  background: transparent;
+  border: 1.5px solid var(--gb-fg);
+}
+
+.status-dot[data-status='pending'] {
+  background: transparent;
+  border: 1.5px dashed var(--gb-muted);
+}
+
+.quota-track {
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--gb-fg) 10%, transparent);
+  overflow: hidden;
+}
+
+.quota-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gb-accent);
+  transition: width 420ms var(--ease-out);
+}
+
+.quota-fill[data-tone='gold'] {
+  background: var(--gb-gold);
+}
+
+.skeleton {
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--gb-fg) 6%, transparent),
+    color-mix(in oklab, var(--gb-fg) 12%, transparent),
+    color-mix(in oklab, var(--gb-fg) 6%, transparent)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.fade-up {
+  animation: fade-up 360ms var(--ease-out) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drawer-panel {
+  animation: drawer-in 280ms var(--ease-drawer) both;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(-102%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+[dir='rtl'] .drawer-panel {
+  animation-name: drawer-in-rtl;
+}
+
+@keyframes drawer-in-rtl {
+  from {
+    transform: translateX(102%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.sheet-panel {
+  animation: sheet-in 280ms var(--ease-drawer) both;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(102%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+[dir='rtl'] .sheet-panel {
+  animation-name: sheet-in-rtl;
+}
+
+@keyframes sheet-in-rtl {
+  from {
+    transform: translateX(-102%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--gb-fg) 18%, transparent) transparent;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--gb-fg) 16%, transparent);
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.drawer-overlay {
+  background: color-mix(in oklab, var(--gb-midnight) 48%, transparent);
+}
+
+/* Sidebar carries its own, stronger aura so the rail reads as a coloured glass sheet rather than flat chrome. */
+.sidebar {
+  /* Position comes from the caller (fixed on desktop, relative in the drawer) so utilities keep working. */
+  isolation: isolate;
+  background-color: color-mix(in oklab, var(--gb-surface) 86%, transparent);
+  border-inline-end: 1px solid var(--gb-border);
+}
+
+.sidebar--solid {
+  background-color: var(--gb-surface);
+}
+
+.sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 44% at 0% 0%, var(--aura-side-teal), transparent 72%),
+    radial-gradient(110% 46% at 100% 100%, var(--aura-side-emerald), transparent 74%),
+    radial-gradient(96% 30% at 50% 56%, var(--aura-side-amber), transparent 76%);
+}
+
+.sidebar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.5) 55%, transparent 92%);
+  mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.5) 55%, transparent 92%);
+}
+
+.sidebar .text-muted {
+  color: var(--gb-muted-aura);
+}
+
+.topbar {
+  background: color-mix(in oklab, var(--gb-bg) 88%, transparent);
+  border-bottom: 1px solid var(--gb-border);
+}
+
+.field-plain {
+  width: 100%;
+  border: 1px solid var(--gb-border);
+  border-radius: 8px;
+  background: var(--gb-surface);
+  color: var(--gb-fg);
+  padding: 10px 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  outline: none;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.field-plain::placeholder {
+  color: var(--gb-muted);
+}
+
+.field-plain:focus {
+  border-color: var(--gb-ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--gb-ring) 16%, transparent);
+}
+
+.field-plain[aria-invalid='true'] {
+  border-color: var(--gb-gold);
+}
+
+.link-underline {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--gb-fg) 30%, transparent);
+  text-underline-offset: 3px;
+}
+
+.link-underline:hover {
+  text-decoration-color: var(--gb-accent);
+}
+
+.empty-rule {
+  height: 1px;
+  background: var(--gb-border);
+}
+
+.step-line {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 9px;
+  width: 1px;
+  background: var(--gb-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
