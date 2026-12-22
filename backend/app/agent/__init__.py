@@ -1,0 +1,1 @@
+"""Gabriel agent core: LLM client, prompt, citations, memory, tools, loop."""

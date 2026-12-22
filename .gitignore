@@ -11,4 +11,6 @@ node_modules/
 web/node_modules/
 dist/
 .DS_Store
-*.log
+*.log.test_db_url
+backend/.test_db_url
+gabriel_backend.egg-info/
